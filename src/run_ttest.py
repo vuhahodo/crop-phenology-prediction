@@ -3,7 +3,7 @@ from scipy.stats import ttest_rel
 import numpy as np
 from pathlib import Path
 
-RESULTS_DIR = Path("D:/HocTap/N4_K1/ComputerVision/FinalExam/Final_Exam/TimeSeries/results")
+RESULTS_DIR = Path(__file__).resolve().parents[1] / "results"
 ABLATION_CSV = RESULTS_DIR / "ablation_study.csv"
 COMPARISON_CSV = RESULTS_DIR / "comparison_table.csv"
 

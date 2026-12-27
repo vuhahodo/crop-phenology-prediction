@@ -1,0 +1,42 @@
+# Makefile.ext — Reproducibility targets for crop phenology paper evaluation pipeline
+# Task Reference: T-J9 (Job J9)
+# Bound by: ops/tasks/T-J8-J9-J10.md, ops/tasks/COMMON_RULES.md
+
+.PHONY: all audit boot retrain decode e2 e3 test help
+
+PYTHON ?= python
+
+all: audit boot retrain decode e2 e3 test
+
+audit:
+	$(PYTHON) src/ext_label_audit.py
+
+boot:
+	$(PYTHON) src/ext_bootstrap.py
+
+retrain:
+	$(PYTHON) src/ext_retrain_variants.py
+
+decode:
+	$(PYTHON) src/ext_decode.py
+
+e2:
+	$(PYTHON) src/ext_e2_pipeline.py
+
+e3:
+	$(PYTHON) src/ext_e3_pipeline.py
+	$(PYTHON) src/ext_e3_posthoc.py
+
+test:
+	$(PYTHON) -m pytest -o python_files=ext_test_*.py tests/ -v -s
+
+help:
+	@echo "Available targets in Makefile.ext:"
+	@echo "  all     : Run entire reproduction pipeline (audit, boot, retrain, decode, e2, e3, test)"
+	@echo "  audit   : Run label audit and transition validity check (Job J1)"
+	@echo "  boot    : Run paired model bootstrap and Holm step-down contrasts (Job J4)"
+	@echo "  retrain : Run matched retraining across 4 label rules on 3 seeds (Job J4b)"
+	@echo "  decode  : Run constrained Viterbi/Hamming monotonic decoding (Job J8)"
+	@echo "  e2      : Run DWD/Sentinel-2 extraction and parcel filtering pipeline (Job J6c)"
+	@echo "  e3      : Run zero-shot validation and post-hoc diagnostics on DWD data (Job J7c)"
+	@echo "  test    : Run pytest hardening suite on all external test cases"
